@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Magazine Layout</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9; /* Default aspect ratio for images */
+        }
+
+        /* Responsive Typography with clamp() */
+        h1 {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+        }
+        h2 {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            margin-bottom: 0.5rem;
+        }
+        p {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            margin-bottom: 1rem;
+        }
+
+        /* CSS Grid with Named Areas */
+        .magazine {
+            display: grid;
+            grid-template-areas:
+                "header header"
+                "sidebar main"
+                "footer footer";
+            grid-template-columns: 1fr 3fr;
+            grid-template-rows: auto 1fr auto;
+            min-height: 100vh;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        header {
+            grid-area: header;
+            background-color: #fff;
+            padding: 1rem;
+            border-bottom: 2px solid #ddd;
+            text-align: center;
+        }
+
+        .sidebar {
+            grid-area: sidebar;
+            background-color: #fff;
+            padding: 1rem;
+            border-right: 1px solid #ddd;
+            position: sticky;
+            top: 1rem;
+            height: fit-content;
+        }
+
+        main {
+            grid-area: main;
+            background-color: #fff;
+            padding: 1rem;
+            /* Multi-column layout for magazine flow */
+            column-count: 2;
+            column-gap: 2rem;
+        }
+
+        footer {
+            grid-area: footer;
+            background-color: #333;
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        /* Article Grid with Container Queries */
+        .article-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .article {
+            background-color: #f4f4f4;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .article img {
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        /* Container Queries: Adjust article grid based on container size */
+        @container (min-width: 600px) {
+            .article-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .article img {
+                aspect-ratio: 4 / 3; /* Adjust aspect ratio for larger containers */
+            }
+        }
+
+        @container (min-width: 900px) {
+            .article-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .article img {
+                aspect-ratio: 16 / 9;
+            }
+        }
+
+        /* Responsive Adjustments via Media Queries (No HTML Changes) */
+        @media (max-width: 768px) { /* Tablet and below */
+            .magazine {
+                grid-template-areas:
+                    "header"
+                    "sidebar"
+                    "main"
+                    "footer";
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto 1fr auto;
+            }
+            main {
+                column-count: 1; /* Single column on smaller screens */
+            }
+            .sidebar {
+                position: static; /* Remove sticky on mobile/tablet */
+            }
+        }
+
+        @media (max-width: 480px) { /* Mobile */
+            .magazine {
+                padding: 0.5rem;
+            }
+            .article-grid {
+                grid-template-columns: 1fr; /* Force single column */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="magazine">
+        <header>
+            <h1>AI Changing Educatuion</h1>
+            <p>How artificial intelligence is transforming the way we learn</p>
+        </header>
+        
+        <aside class="sidebar">
+            <h2>Navigation</h2>
+            <ul>
+                <li><a href="#">Trends</a></li>
+                <li><a href="#">AI Tools </a></li>
+                <li><a href="#">Learning </a></li>
+                <li><a href="#">Research</a></li>
+            </ul>
+        </aside>
+        
+        <main>
+            <h2>The new classroom powered by Artificial Intelligence</h2>
+            <p>Artificial Intelligence is rapidly transforming modern education. What once depended entirely on textbooks, classrooms, and fixed teaching methods is now becoming dynamic, personalized, and data-driven. AI tools can analyze how a student learns, where they struggle, and what pace works best — then adjust lessons automatically.
+
+Adaptive learning platforms now create custom study paths for every learner. Instead of one syllabus for all, students receive tailored exercises, targeted revision, and instant feedback. This improves retention and reduces wasted study time.
+
+Virtual tutors and AI chat systems are available 24/7, helping students solve doubts immediately. Language barriers are also shrinking as AI translation and speech tools make global education more accessible.
+
+However, AI is not replacing teachers — it is augmenting them. Educators can now focus more on mentorship, creativity, and critical thinking while AI handles repetitive evaluation and progress tracking.
+
+Education is shifting from standardized delivery to intelligent personalization — and this is only the beginning.</p>
+            
+            <div class="article-grid" style="container-type: inline-size;"> <!-- Enable container queries -->
+                <article class="article">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEgLe9MOiEsThHCQFidmEc7g6xvqaM7yGBwQ&s" >
+                    <h3>personalized learning paths </h3>
+                    <p>Traditional education follows a fixed structure, but AI systems build customized learning journeys. These systems track performance patterns and adjust difficulty levels in real time. Fast learners can accelerate, while others receive reinforcement where needed.
+
+This model reduces frustration and keeps motivation high. Personalized learning is especially effective for competitive exam preparation and skill development.</p>
+                </article>
+                <article class="article">
+                    <img src="https://cdn2.futurepedia.io/2024-11-26T22-47-40.082Z-UIfx7VNMReOlaeUye4kGN7z8bKnmFXgBF.webp?w=1920">
+                    <h3>Smart studytools and AI tutors</h3>
+                    <p>AI-powered tools now assist with note generation, summaries, quizzes, and practice tests. Students can convert long chapters into short revision notes instantly. AI tutors simulate one-to-one teaching by explaining concepts step by step.
+
+Voice-based AI assistants also support hands-free learning and doubt solving. These systems make self-study more structured and efficient.</p>
+                </article>
+                <article class="article">
+                    <img src="https://www.slideteam.net/media/catalog/product/cache/1280x720/a/u/automation_readiness_alignment_assessment_technical_infrastructure_optimization_slide10.jpg">
+                    <h3>Automation in Assessment</h3>
+                    <p> AI can evaluate objective tests, coding assignments, and even written responses using pattern analysis. Automated grading reduces workload and speeds up feedback cycles.
+
+Instant performance reports help students correct mistakes early instead of waiting weeks for results. Continuous evaluation replaces one-time testing.</p>
+                </article>
+            </div>
+            <h4>Benifits and challenges of AI in Education</h4>
+            <p>Artificial Intelligence brings major advantages to modern learning systems. It increases accessibility, enables personalized pacing, and supports continuous assessment. Students in remote areas can access high-quality digital instruction that was previously unavailable.
+
+AI also supports students with disabilities through speech recognition, text-to-speech tools, and visual assistance technologies. Learning becomes more inclusive and flexible.
+
+Despite these advantages, challenges remain. Over-dependence on AI tools may reduce deep thinking if not used carefully. Data privacy and student monitoring also raise ethical concerns. Schools must ensure transparency and responsible AI use.
+
+The future of education will likely be a hybrid model — human teachers plus intelligent systems working together. The goal is not automation alone, but better learning outcomes.</p>
+        <p> <b> AI WILL NOT REPLACE TEACHERS BUT TEACHERS WHI USE AI WILL REPLACE THEM WHO WON`T USE;</b></p>
+        </main>
+        
+        <footer>
+            <p>&copy; 2023 Magazine. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
